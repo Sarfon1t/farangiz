@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130b17">
+<title>Farangiz uchun ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff8eae;
+    --light: #ffe1eb;
+    --white: #fff8fa;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Manrope', sans-serif;
+    color: var(--white);
+    background: #130b17;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 20%, #71304d55, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #a0446650, transparent 40%),
+        radial-gradient(ellipse at 50% 50%, #3c1c3444, transparent 70%);
+    pointer-events: none;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    opacity: .07;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #ffb2ca;
+    opacity: 0;
+    animation: float linear forwards;
+    text-shadow: 0 0 15px #ff8eae;
+}
+
+@keyframes float {
+    15% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.content {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    animation: enter 1.3s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #ffffff25;
+    border-radius: 30px;
+    color: #e6a9bd;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+    background: #ffffff08;
+}
+
+.ornament {
+    font-size: 38px;
+    color: #e995b1;
+    margin-bottom: 15px;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); opacity: .7; }
+}
+
+h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: 400;
+    line-height: 1.1;
+    background: linear-gradient(120deg, #fff, #ffb4ca, #df789a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: #e6a4b9;
+    font-size: clamp(20px, 4vw, 30px);
+    margin-top: 15px;
+}
+
+.description {
+    max-width: 440px;
+    margin: 25px auto 35px;
+    color: #c8adbd;
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    margin: 30px auto;
+    background: linear-gradient(90deg, transparent, #ed91b1, transparent);
+}
+
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 34px;
+    border: 1px solid #ffadc6;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d76b91, #a84470);
+    color: white;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 35px #d76b9140;
+    transition: .3s;
+}
+
+.main-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px #d76b9160;
+}
+
+.small {
+    margin-top: 55px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #886a7b;
+}
+
+/* MAIN POPUP */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #08040bc9;
+    backdrop-filter: blur(12px);
+}
+
+.overlay.show {
+    display: flex;
+    animation: fade .35s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    padding: 55px 30px 45px;
+    border-radius: 25px;
+    border: 1px solid #f5adc530;
+    background:
+        radial-gradient(circle at top, #69304d, transparent 65%),
+        #211323;
+    box-shadow: 0 0 90px #e66e9630;
+    text-align: center;
+    animation: pop .45s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(.8) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid #ffffff25;
+    background: #ffffff10;
+    color: #f4bdcf;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close:hover {
+    background: #e76c94;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-icon {
+    font-size: 42px;
+    margin-bottom: 22px;
+}
+
+.modal h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 7vw, 42px);
+    font-weight: 400;
+    color: #ffbdd1;
+    line-height: 1.2;
+}
+
+.modal p {
+    color: #d6b8c6;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px auto 28px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-buttons button {
+    padding: 13px 28px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.yes {
+    background: linear-gradient(135deg, #ed8aaa, #bc4d78);
+    color: white;
+    border: none;
+}
+
+.yes:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #ed8aaa80;
+}
+
+.no {
+    background: #ffffff0a;
+    color: #e7b5c8;
+    border: 1px solid #ffffff30;
+}
+
+.no:hover {
+    background: #ffffff18;
+}
+
+/* NO POPUP */
+
+.no-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #08040bd9;
+    backdrop-filter: blur(15px);
+}
+
+.no-overlay.show {
+    display: flex;
+    animation: fade .35s ease;
+}
+
+.no-card {
+    position: relative;
+    max-width: 390px;
+    width: 100%;
+    text-align: center;
+    padding: 55px 25px 40px;
+    border-radius: 25px;
+    border: 1px solid #ff9fba50;
+    background: linear-gradient(145deg, #49243d, #201323);
+    box-shadow: 0 0 70px #ed78a23a;
+    animation: pop .4s ease;
+}
+
+.no-card .emoji {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.no-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 37px;
+    font-weight: 400;
+    color: #ffadc5;
+}
+
+.no-card p {
+    color: #d8b4c5;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 17px;
+}
+
+.try-again {
+    margin-top: 28px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    border: 1px solid #f29ab5;
+    color: white;
+    background: #d66b91;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* SUCCESS */
+
+.success {
+    display: none;
+    animation: enter 1s ease;
+}
+
+.success h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 10vw, 85px);
+    color: #ffb6ce;
+}
+
+.success p {
+    color: #e2c1d0;
+    line-height: 2;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+@media(max-width: 480px) {
+    .modal {
+        padding: 55px 20px 35px;
+    }
+    .modal-buttons {
+        gap: 8px;
+    }
+    .modal-buttons button {
+        padding: 13px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+<div id="particles"></div>
+
+<main class="page">
+
+    <!-- FIRST SCREEN -->
+
+    <section class="content" id="home">
+
+        <div class="tag">✦ SEN UCHUN KICHIK SYURPRIZ ✦</div>
+
+        <div class="ornament">♡</div>
+
+        <h1>Farangiz</h1>
+
+        <div class="subtitle">
+            Sen men uchun alohidasan.
+        </div>
+
+        <div class="line"></div>
+
+        <p class="description">
+            Ba'zan kimningdir kunini biroz bo'lsa ham
+            go'zal qilishni xohlaysan.
+            <br><br>
+            Bugun esa bu inson aynan sen bo'lishingni istadim.
+            <br><br>
+            Senga bir gapim bor...
+        </p>
+
+        <button class="main-button" id="open">
+            Xabarimni ochish <span>♡</span>
+        </button>
+
+        <div class="small">
+            MEHR BILAN · FARANGIZ UCHUN
+        </div>
+
+    </section>
+
+    <!-- SUCCESS SCREEN -->
+
+    <section class="content success" id="success">
+
+        <div class="ornament">♡</div>
+
+        <h2>vooy sizzi savamaan♡</h2>
+
+        <div class="subtitle">Bilardim... 💗</div>
+
+        <div class="line"></div>
+
+        <p>
+            VOYYY, ROZILIK BERDING! 🥹
+            <br><br>
+            Endi bizni ajoyib uchrashuv kutmoqda!
+            <br><br>
+            Farangiz, bu kun ikkimiz uchun
+            unutilmas bo'lishiga umid qilaman.
+        </p>
+
+        <div class="small">
+            BIZNING KICHIK TARIXIMIZ BOSHLANMOQDA ♡
+        </div>
+
+    </section>
+
+</main>
+
+<!-- INVITATION POPUP -->
+
+<div class="overlay" id="invitation">
+
+    <div class="modal">
+
+        <button class="close" id="closeMain">×</button>
+
+        <div class="modal-icon">💌</div>
+
+        <div class="tag">SENGA BIR SAVOLIM BOR</div>
+
+        <h2>
+            Farangiz,<br>
+            men bilan<br>
+            uchrashuvga borasanmi?
+        </h2>
+
+        <p>
+            Sen bilan birga vaqt o'tkazishni
+            juda xohlardim. ❤️
+        </p>
+
+        <div class="modal-buttons">
+            <button class="yes" id="yes">HA! 💗</button>
+            <button class="no" id="no">YO'Q 🙈</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NO POPUP -->
+
+<div class="no-overlay" id="noWindow">
+
+    <div class="no-card">
+
+        <button class="close" id="closeNo">×</button>
+
+        <div class="emoji">🥺</div>
+
+        <h2>VOYYY, NEGA?!</h2>
+
+        <p>
+            Farangiz, rostdan ham ishonching komilmi? 😭
+            <br>
+            Axir men bu syurprizni sen uchun
+            shuncha tayyorladim...
+            <br><br>
+            Balki fikringni o'zgartirarsan? 💗
+        </p>
+
+        <button class="try-again" id="again">
+            Yana bir imkon ber ♡
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+const invitation = document.getElementById('invitation');
+const noWindow = document.getElementById('noWindow');
+
+const openBtn = document.getElementById('open');
+const closeMain = document.getElementById('closeMain');
+const closeNo = document.getElementById('closeNo');
+
+const no = document.getElementById('no');
+const yes = document.getElementById('yes');
+const again = document.getElementById('again');
+
+const home = document.getElementById('home');
+const success = document.getElementById('success');
+
+// OPEN INVITATION
+
+openBtn.onclick = () => {
+    invitation.classList.add('show');
+};
+
+// CLOSE INVITATION
+
+closeMain.onclick = () => {
+    invitation.classList.remove('show');
+};
+
+// CLICK NO
+
+no.onclick = () => {
+    invitation.classList.remove('show');
+    noWindow.classList.add('show');
+};
+
+// CLOSE NO WINDOW
+
+closeNo.onclick = () => {
+    noWindow.classList.remove('show');
+    invitation.classList.add('show');
+};
+
+// TRY AGAIN
+
+again.onclick = () => {
+    noWindow.classList.remove('show');
+    invitation.classList.add('show');
+};
+
+// CLICK YES
+
+yes.onclick = () => {
+    invitation.classList.remove('show');
+    noWindow.classList.remove('show');
+
+    home.style.display = 'none';
+    success.style.display = 'block';
+
+    for(let i = 0; i < 100; i++) {
+        setTimeout(createParticle, i * 25);
+    }
+};
+
+// BACKGROUND PARTICLES
+
+const particleBox = document.getElementById('particles');
+
+function createParticle() {
+
+    const p = document.createElement('div');
+
+    p.className = 'particle';
+
+    const symbols = ['♡','♥','✧','✦','🌸','💕'];
+
+    p.textContent = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (12 + Math.random() * 24) + 'px';
+    p.style.animationDuration = (5 + Math.random() * 7) + 's';
+
+    particleBox.appendChild(p);
+
+    setTimeout(() => p.remove(), 12000);
+}
+
+setInterval(createParticle, 300);
+
+// CLOSE POPUPS BY CLICKING OUTSIDE
+
+invitation.addEventListener('click', (e) => {
+    if(e.target === invitation) {
+        invitation.classList.remove('show');
+    }
+});
+
+noWindow.addEventListener('click', (e) => {
+    if(e.target === noWindow) {
+        noWindow.classList.remove('show');
+        invitation.classList.add('show');
+    }
+});
+
+// ESCAPE KEY
+
+document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') {
+        if(noWindow.classList.contains('show')) {
+            noWindow.classList.remove('show');
+            invitation.classList.add('show');
+        } else {
+            invitation.classList.remove('show');
+        }
+    }
+});
+</script>
+
+</body>
+</html>
